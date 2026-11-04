@@ -3,17 +3,17 @@
 The **Bad Apple!!** shadow-art PV played on the [CHGame](https://github.com/bateske/CHGame) handheld:
 128x96 black and white at 60 frames a second, streamed from the SD card, with a piezo version of the tune.
 
-**The video and the music are not included** and are not this
+**The music is not included** and is not this
 project's: *Bad Apple!!* is by Alstroemeria Records (arrangement, vocals by nomico) after ZUN's
 Touhou theme; the shadow-art PV is by Anira. This repository holds only the player and the tools that
 turn your own copy of the PV into the card file.
 
 ## What you need on the card
 
-`BADAPPLE.DAT` in the root of the CHGame's microSD card, and `BADAPPLE.CHG` in `GAMES\GAMES`.
+`BADAPPLE.DAT` (download it from the [v0.2 release](https://github.com/jadflat/CHBadApple/releases/tag/v0.2), or build it below) in the root of the CHGame's microSD card, and `BADAPPLE.CHG` in `GAMES\GAMES`.
 Without the file the player says so (INSERT THE SD CARD ...) and keeps checking once a second.
 
-## Building the card file
+## Building the card file yourself
 
 ```
 yt-dlp -f "bv*[height<=480]+ba/b[height<=480]" -o out/src/badapple.%(ext)s <the PV's address>
