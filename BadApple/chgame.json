@@ -7,7 +7,7 @@
   "license": "MIT",
   "buttons": [
     { "control": "A", "action": "Play" },
-    { "control": "START", "action": "Pause menu (resume, restart, title)" },
+    { "control": "START", "action": "Pause menu (resume, restart, title, music on/off)" },
     { "control": "START (hold 3 s)", "action": "Back to the CHGame menu" }
   ]
 }
