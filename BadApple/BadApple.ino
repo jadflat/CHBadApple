@@ -148,7 +148,7 @@ static void drawNoCard() {
     centre(44, "INSERT THE SD CARD", C_WHITE);
     centre(54, "WITH BADAPPLE.DAT", C_WHITE);
     centre(64, "IN ITS ROOT FOLDER", C_WHITE);
-    if (why) centre(100, "(NOT A V1 OR V2 DAT)", C_GREY);
+    if (why) centre(94, "(NOT A V1 OR V2 DAT)", C_GREY);
     centre(84, "HOLD START 3 S: MENU", C_DIM);
 }
 

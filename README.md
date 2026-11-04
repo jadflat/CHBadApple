@@ -19,8 +19,7 @@ the board. The title and pause-menu shots are from the CHGame simulator.*
 **Included, but not this project's and not licensed by it:** the piezo tune (`BadApple/Music.h`, a
 transcription of the Bad Apple!! MIDI by PGFLIMSXD / nlexsctex / handhule90; the song is by Alstroemeria
 Records feat. nomico, after ZUN's Touhou theme) and, in the release, `BADAPPLE.DAT` (a rendering of the
-shadow-art PV by Anira). If you hold the rights to either and want it gone, tell me (open an issue) and
-I'll remove it.
+shadow-art PV by Anira).
 
 ## What you need on the card
 
@@ -80,7 +79,7 @@ PV's own frames (each is shown twice). See the header of the script for the form
   the screen, so a slow first read (the card's housekeeping after a copy) delays the start, not the video.
 - MUSIC OFF in the pause menu lets the video run on silently; turned back on, the tune restarts at its first
   note at or after the video's time.
-- The tune is included (`BadApple/Music.h`, from `BadApple/tools/make_music.py`) is a Playtune score laid out one
+- The tune (`BadApple/Music.h`, from `BadApple/tools/make_music.py`) is a Playtune score laid out one
   millisecond at a time on the piezo's one tone: the melody, the bass in its rests, and the drums as short
   cuts (a kick is a 12 ms falling chirp, a clap a 12 ms burst of high pitches), on the same video clock.
 
@@ -95,7 +94,7 @@ PV's own frames (each is shown twice). See the header of the script for the form
   `chgame/` (see `chgame/LICENSE` and `chgame/NOTICE`).
 - The card streaming follows Kevin Bates's Ethan's Critters (`sd::stream` between the frame's wait and flush).
 - Bad Apple!!: Alstroemeria Records feat. nomico, original by ZUN (Team Shanghai Alice); PV by Anira.
-  The PV rendering (release DAT) and the tune are not licensed here; tell me and I'll remove them.
+  The PV rendering (release DAT) and the tune are not licensed here.
 - The tune's notes: from the Bad Apple!! MIDI by PGFLIMSXD / nlexsctex / handhule90
   (github.com/Handhule90/badapple-midi, no licence), transcribed for the piezo in `BadApple/Music.h`
   (source note list `BadApple/tools/badapple_notes.txt`).

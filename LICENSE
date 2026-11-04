@@ -2,7 +2,9 @@ This repository has two parts, each under its own licence:
 
 1. The player's own code and art (below): MIT, by Jadflat. NOT covered: the tune's notes
    (BadApple/Music.h, BadApple/tools/badapple_notes.txt), a transcription of Bad Apple!!
-   (Alstroemeria Records / ZUN) from a MIDI by PGFLIMSXD / nlexsctex / handhule90: personal use only.
+   (Alstroemeria Records / ZUN) from a MIDI by PGFLIMSXD / nlexsctex / handhule90, and the
+   renderings of Anira's PV in docs/ (badapple.gif, sheet.png, still*.png): not this project's work,
+   not licensed by it.
 2. chgame/: the CHGame framework and tools by Kevin Bates (bateske),
    Apache-2.0. It is Kevin's work, vendored unchanged: see chgame/LICENSE and
    chgame/NOTICE. The game is built on his CHGame board package and tools.
@@ -34,4 +36,4 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This (MIT) licence covers this project's own code (CHix/), not chgame/.
+This (MIT) licence covers this project's own code (BadApple/), not chgame/.
