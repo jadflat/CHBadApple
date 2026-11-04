@@ -1,0 +1,13 @@
+{
+  "id": "badapple",
+  "title": "BAD APPLE",
+  "author": "jadflat",
+  "genre": "Video",
+  "description": "The Bad Apple!! shadow-art PV played from the SD card (BADAPPLE.DAT) at 60 fps with a piezo tune.",
+  "license": "MIT",
+  "buttons": [
+    { "control": "A", "action": "Play" },
+    { "control": "START", "action": "Pause menu (resume, restart, title)" },
+    { "control": "START (hold 3 s)", "action": "Back to the CHGame menu" }
+  ]
+}

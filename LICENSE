@@ -1,0 +1,37 @@
+This repository has two parts, each under its own licence:
+
+1. The player's own code and art (below): MIT, by Jadflat. NOT covered: the tune's notes
+   (BadApple/Music.h, BadApple/tools/badapple_notes.txt), a transcription of Bad Apple!!
+   (Alstroemeria Records / ZUN) from a MIDI by PGFLIMSXD / nlexsctex / handhule90: personal use only.
+2. chgame/: the CHGame framework and tools by Kevin Bates (bateske),
+   Apache-2.0. It is Kevin's work, vendored unchanged: see chgame/LICENSE and
+   chgame/NOTICE. The game is built on his CHGame board package and tools.
+
+
+----------------------------------------------------------------------------
+Part 1: the game's own code
+----------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Jadflat
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This (MIT) licence covers this project's own code (CHix/), not chgame/.

@@ -1,0 +1,9 @@
+out/
+build/
+__pycache__/
+*.pyc
+*.DAT
+*.webm
+*.mp4
+*.wav
+sdcard/
