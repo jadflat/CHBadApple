@@ -24,11 +24,12 @@ shadow-art PV by Anira).
 ## What you need on the card
 
 `BADAPPLE.DAT` in the root of the CHGame's microSD card, and `BADAPPLE.CHG` in `GAMES\GAMES`, both from the
-[v0.4 release](https://github.com/jadflat/CHBadApple/releases/tag/v0.4). Two DATs are there:
+[v0.5 release](https://github.com/jadflat/CHBadApple/releases/tag/v0.5). Two DATs are there:
 
 - `BADAPPLE.DAT` (40.4 MB): four greys, light ordered dither (header version 2). The one to use.
-- `BADAPPLE-1bit.DAT` (20.2 MB): black and white (version 1), half the size. Rename it to `BADAPPLE.DAT`
-  on the card if you want it instead.
+- `BADAPPL1.DAT` (20.2 MB): black and white (version 1), half the size. Put it in the card's root too:
+  on the title, LEFT / RIGHT pick between the DATs on the card (`BADAPPLE.DAT`, `BADAPPL1.DAT`, `BADAPPL2.DAT`,
+  `BADAPPL3.DAT`); the title names the file and shows 4G (four grey) or 1B (1-bit).
 
 The player reads the format from the file's header and plays either.
 Without the file the player says so (INSERT THE SD CARD ...) and keeps checking once a second.
@@ -47,10 +48,10 @@ frame) or, without `--gray`, thresholds at mid grey (1 bit, 1536 B = 3 blocks). 
 file's header and plays either. `--fps 30` keeps the
 PV's own frames (each is shown twice). See the header of the script for the format.
 
-## Measured on the board (v0.4, four greys, 2026-11-05)
+## Measured on the board (v0.4 timing, four greys, 2026-11-05; 0.5 only added the picker)
 
 - Whole PV (13,141 frames at 60 fps, 40,369,664 B DAT): none skipped; 6-block read + unpack 1.92 ms average,
-  2.04 ms worst; worst video frame 8.5 ms of the 16.7 ms budget. Player: 34,528 B flash, 13,104 B RAM.
+  2.04 ms worst; worst video frame 8.5 ms of the 16.7 ms budget. Player 0.5: 34,808 B flash, 13,112 B RAM.
 
 ## Measured on the board (v0.1; v0.2 re-checked, 2026-11-05)
 

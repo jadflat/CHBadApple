@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5 (2026-11-05)
+
+- Pick the video on the title: LEFT / RIGHT cycle through the good DATs in the card's root (`BADAPPLE.DAT`,
+  `BADAPPL1.DAT`, `BADAPPL2.DAT`, `BADAPPL3.DAT`); the title names the file and shows 4G (four grey) or 1B (1-bit).
+  With one DAT on the card nothing changes. Tried on the board with two DATs: switches, 0 frames skipped. The 1-bit file is `BADAPPL1.DAT` on the card.
+- Fix: the title's lower lines (and THE END at the top) stayed on the panel behind the video, because only the band
+  is flushed; the first video frame (and a resume) now goes out whole.
+- Fix: framebuffer cleared only after the previous flush finished (simulator BUG line).
+
 ## 0.4.1 (2026-11-05)
 
 - Docs and licence tidy only (no code change).
@@ -17,11 +26,11 @@
 
 - Richer piezo tune: kick and clap from the MIDI's drum track as 12 ms cuts (falling chirp / high burst),
   bass (folded out of the piezo's weak low end) fills only real melody rests (>= 100 ms), all on one
-  channel at 1 ms resolution with the same video timing as 0.2. Score 9,553 -> 19,694 B. Not heard by a person.
+  channel at 1 ms resolution with the same video timing as 0.2. Score 9,553 -> 19,694 B. Heard on the board and judged good by the user.
 
 ## 0.2 (2026-11-05)
 
-- Piezo switched on: audio::begin() needs an effects table (0.1 was silent). Not yet heard by a person.
+- Piezo switched on: audio::begin() needs an effects table (0.1 was silent). Heard on the board and judged good by the user.
   Board: 0 frames skipped in 60 s, card read max 1.27 ms.
 
 ## 0.1 (2026-11-05)

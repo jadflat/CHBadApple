@@ -15,7 +15,7 @@
 #define BA_MUSIC 1
 #endif
 
-#define BA_VERSION "0.4"
+#define BA_VERSION "0.5"
 
 enum { W = 128, H = 96, TOP = (128 - H) / 2 };
 enum State : uint8_t { NOCARD, TITLE, PLAY, PAUSED, ENDED };
@@ -34,7 +34,7 @@ static uint32_t pausedAt;
 static int32_t shown = -1;                   // the frame in the framebuffer
 static uint8_t sel;
 static bool musicOn = true;                  // the pause menu's MUSIC ON/OFF (kept until power-off)
-static bool startPrev, upPrev, downPrev, okPrev;
+static bool startPrev, upPrev, downPrev, okPrev, leftPrev, rightPrev;
 #if CHGAME_DEBUG
 static uint32_t workMax, workSum, workN, skipped;
 #endif
@@ -81,9 +81,14 @@ static void buildLut(bool gray) {
 
 // ---- the card
 static uint8_t why;                          // the no-card screen's reason: 0 no file, 1 wrong data
-static bool openCard() {
+// The videos the title lets you pick (LEFT / RIGHT): any of these in the card's root that is a good DAT.
+static const char *const FILES[4] = { "BADAPPLEDAT", "BADAPPL1DAT", "BADAPPL2DAT", "BADAPPL3DAT" };
+static const char *const NAMES[4] = { "BADAPPLE.DAT", "BADAPPL1.DAT", "BADAPPL2.DAT", "BADAPPL3.DAT" };
+static uint8_t cur;                          // the video in use (index into FILES)
+static uint8_t nGood;                        // how many of FILES are good DATs (the title shows the picker if > 1)
+static bool openCard(uint8_t i) {
     why = 0;
-    nRuns = fat::open("BADAPPLEDAT", runs, 8, blk[0]);
+    nRuns = fat::open(FILES[i], runs, 8, blk[0]);
     if (!nRuns || !fat::read(runs, nRuns, 0, blk[0])) return false;
     why = 1;
     const uint8_t *h = blk[0];
@@ -95,6 +100,25 @@ static bool openCard() {
     if ((h[16] | h[17] << 8) != W || (h[18] | h[19] << 8) != H || (h[20] | h[21] << 8) != bpf) return false;
     buildLut(ver == 2);
     return fps && frames;
+}
+// Count the good DATs and open the current one (or the first good one if it is gone).
+static bool openCurrent() {
+    nGood = 0;
+    int8_t first = -1;
+    for (uint8_t i = 0; i < 4; i++)
+        if (openCard(i)) { nGood++; if (first < 0) first = i; }
+    if (first < 0) { openCard(cur); return false; }          // (leaves why for the no-card screen)
+    if (!openCard(cur)) cur = first, openCard(cur);
+    return true;
+}
+// LEFT / RIGHT on the title: the next good DAT in that direction.
+static void pickVideo(int d) {
+    uint8_t keep = cur;
+    for (uint8_t n = 1; n < 4; n++) {
+        uint8_t j = (uint8_t)((cur + (d > 0 ? n : 4 - n)) & 3);
+        if (openCard(j)) { cur = j; return; }
+    }
+    openCard(keep);
 }
 
 static uint32_t *dst;
@@ -138,8 +162,20 @@ static void drawTitle() {
     text35x2(64 - text35Width("BAD APPLE!!"), 30, "BAD APPLE!!", C_WHITE);
     centre(52, "THE SHADOW-ART PV", C_GREY);
     centre(76, "PRESS A TO PLAY", C_WHITE);
-    centre(100, "START: PAUSE", C_DIM);
-    centre(108, "HOLD START 3 S: MENU", C_DIM);
+    {
+        char buf[24];
+        const char *n = NAMES[cur];
+        int k = 0;
+        if (nGood > 1) buf[k++] = '<', buf[k++] = ' ';
+        while (*n) buf[k++] = *n++;
+        const char *g = bpf == 6 ? " 4G" : " 1B";
+        while (*g) buf[k++] = *g++;
+        if (nGood > 1) buf[k++] = ' ', buf[k++] = '>';
+        buf[k] = 0;
+        centre(88, buf, C_GREY);
+    }
+    centre(104, "START: PAUSE", C_DIM);
+    centre(112, "HOLD START 3 S: MENU", C_DIM);
     centre(120, "V" BA_VERSION, C_DIM);
 }
 
@@ -207,11 +243,13 @@ static void tuneDue() {
 // The clock and the tune start after frame 0 is on the screen (see loop): a slow first read after the file was
 // written (the card's own housekeeping, once measured at 33 ms) delays the start instead of skipping a frame.
 static bool priming;
+static bool clr;                             // clear the framebuffer once the previous flush is done
+static bool wipe;                            // the first video frame goes out whole: it clears the title / THE END text outside the band
 static void startPlay() {
-    memset(gfx_fb, 0, GFX_FB_BYTES);
     shown = -1;
     state = PLAY;
     priming = true;
+    wipe = true;
 #ifdef BA_MUSIC
     audio::stopMusic();
     seekAt = nullptr;
@@ -247,7 +285,7 @@ void setup() {
     gfx_setPalette(pal, 4);
     audio::begin(FX, 1);                                     // (a table is needed: with none, begin() leaves the piezo off)
     chgame.setFrameRate(60);
-    state = openCard() ? TITLE : NOCARD;
+    state = openCurrent() ? TITLE : NOCARD;
 }
 
 #ifdef CHSIM
@@ -273,7 +311,7 @@ void loop() {
             if (!priming) t0 += millis() - pausedAt;
             state = PLAY;
             shown = -1;
-            memset(gfx_fb, 0, GFX_FB_BYTES);                    // (the box went outside the band)
+            clr = true;                                          // (the box went outside the band: cleared after gfx_wait)
 #ifdef BA_MUSIC
             if (musicOn && !priming) tuneOn();
             else tuneHeld = tuneHeld && musicOn;                 // off: the video runs on without the score
@@ -282,6 +320,12 @@ void loop() {
         else if (okP && sel == 1) startPlay();
         else if (okP && sel == 2) toTitle();
     } else if ((state == TITLE || state == ENDED) && okP) startPlay();
+    else if ((state == TITLE || state == ENDED) && nGood > 1) {
+        bool l = chgame.pressed(LEFT_BUTTON), r = chgame.pressed(RIGHT_BUTTON);
+        if (r && !rightPrev) pickVideo(1);
+        else if (l && !leftPrev) pickVideo(-1);
+    }
+    leftPrev = chgame.pressed(LEFT_BUTTON); rightPrev = chgame.pressed(RIGHT_BUTTON);
     startPrev = st; upPrev = up; downPrev = down; okPrev = ok;
 
     // The frame the clock asks for (before the bus is ours, so the read starts at once).
@@ -301,17 +345,18 @@ void loop() {
     if (state == NOCARD) {
         if (++retry >= 60) {                                     // once a second
             retry = 0;
-            if (openCard()) state = TITLE;
+            if (openCurrent()) state = TITLE;
         }
         drawNoCard();
     } else if (state == PLAY) {
         band = true;
+        if (clr || wipe) { memset(gfx_fb, 0, GFX_FB_BYTES); clr = false; }
         if (want != shown) {
 #if CHGAME_DEBUG
             uint32_t w0 = micros();
             if (shown >= 0 && want > shown + 1) skipped += want - shown - 1;
 #endif
-            if (!readFrame(want) && !(openCard() && readFrame(want))) {
+            if (!readFrame(want) && !(openCard(cur) && readFrame(want))) {
                 state = NOCARD;
 #ifdef BA_MUSIC
                 audio::stopMusic();
@@ -320,6 +365,7 @@ void loop() {
                 band = false;
             } else {
                 shown = want;
+                if (wipe) { wipe = false; band = false; }
                 if (priming) clockStart();
             }
 #if CHGAME_DEBUG
