@@ -15,7 +15,7 @@
 #define BA_MUSIC 1
 #endif
 
-#define BA_VERSION "0.5"
+#define BA_VERSION "0.5.1"
 
 enum { W = 128, H = 96, TOP = (128 - H) / 2 };
 enum State : uint8_t { NOCARD, TITLE, PLAY, PAUSED, ENDED };
@@ -82,8 +82,9 @@ static void buildLut(bool gray) {
 // ---- the card
 static uint8_t why;                          // the no-card screen's reason: 0 no file, 1 wrong data
 // The videos the title lets you pick (LEFT / RIGHT): any of these in the card's root that is a good DAT.
-static const char *const FILES[4] = { "BADAPPLEDAT", "BADAPPL1DAT", "BADAPPL2DAT", "BADAPPL3DAT" };
-static const char *const NAMES[4] = { "BADAPPLE.DAT", "BADAPPL1.DAT", "BADAPPL2.DAT", "BADAPPL3.DAT" };
+#define NVID 2                               // only the videos that exist: the CHGame Player asks for every DAT name it finds
+static const char *const FILES[NVID] = { "BADAPPLEDAT", "BADAPPL1DAT" };
+static const char *const NAMES[NVID] = { "BADAPPLE.DAT", "BADAPPL1.DAT" };
 static uint8_t cur;                          // the video in use (index into FILES)
 static uint8_t nGood;                        // how many of FILES are good DATs (the title shows the picker if > 1)
 static bool openCard(uint8_t i) {
@@ -105,7 +106,7 @@ static bool openCard(uint8_t i) {
 static bool openCurrent() {
     nGood = 0;
     int8_t first = -1;
-    for (uint8_t i = 0; i < 4; i++)
+    for (uint8_t i = 0; i < NVID; i++)
         if (openCard(i)) { nGood++; if (first < 0) first = i; }
     if (first < 0) { openCard(cur); return false; }          // (leaves why for the no-card screen)
     if (!openCard(cur)) cur = first, openCard(cur);
@@ -114,8 +115,8 @@ static bool openCurrent() {
 // LEFT / RIGHT on the title: the next good DAT in that direction.
 static void pickVideo(int d) {
     uint8_t keep = cur;
-    for (uint8_t n = 1; n < 4; n++) {
-        uint8_t j = (uint8_t)((cur + (d > 0 ? n : 4 - n)) & 3);
+    for (uint8_t n = 1; n < NVID; n++) {
+        uint8_t j = (uint8_t)((cur + (d > 0 ? n : NVID - n)) % NVID);
         if (openCard(j)) { cur = j; return; }
     }
     openCard(keep);

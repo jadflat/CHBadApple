@@ -24,12 +24,12 @@ shadow-art PV by Anira).
 ## What you need on the card
 
 `BADAPPLE.DAT` in the root of the CHGame's microSD card, and `BADAPPLE.CHG` in `GAMES\GAMES`, both from the
-[v0.5 release](https://github.com/jadflat/CHBadApple/releases/tag/v0.5). Two DATs are there:
+[v0.5.1 release](https://github.com/jadflat/CHBadApple/releases/tag/v0.5.1). Two DATs are there:
 
 - `BADAPPLE.DAT` (40.4 MB): four greys, light ordered dither (header version 2). The one to use.
 - `BADAPPL1.DAT` (20.2 MB): black and white (version 1), half the size. Put it in the card's root too:
-  on the title, LEFT / RIGHT pick between the DATs on the card (`BADAPPLE.DAT`, `BADAPPL1.DAT`, `BADAPPL2.DAT`,
-  `BADAPPL3.DAT`); the title names the file and shows 4G (four grey) or 1B (1-bit).
+  on the title, LEFT / RIGHT pick between the DATs on the card (`BADAPPLE.DAT`,
+  `BADAPPL1.DAT`); the title names the file and shows 4G (four grey) or 1B (1-bit).
 
 The player reads the format from the file's header and plays either.
 Without the file the player says so (INSERT THE SD CARD ...) and keeps checking once a second.

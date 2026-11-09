@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1 (2026-11-09)
+
+- The picker lists only the two videos that exist, `BADAPPLE.DAT` (four grey) and `BADAPPL1.DAT` (1-bit). The CHGame
+  Player app asked for `BADAPPL2.DAT` and `BADAPPL3.DAT` before starting, because 0.5 named them.
+
 ## 0.5 (2026-11-05)
 
 - Pick the video on the title: LEFT / RIGHT cycle through the good DATs in the card's root (`BADAPPLE.DAT`,
