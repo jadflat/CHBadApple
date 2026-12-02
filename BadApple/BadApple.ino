@@ -15,7 +15,7 @@
 #define BA_MUSIC 1
 #endif
 
-#define BA_VERSION "0.5.1"
+#define BA_VERSION "0.6.0"
 
 enum { W = 128, H = 96, TOP = (128 - H) / 2 };
 enum State : uint8_t { NOCARD, TITLE, PLAY, PAUSED, ENDED };

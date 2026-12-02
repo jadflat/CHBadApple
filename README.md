@@ -23,8 +23,10 @@ shadow-art PV by Anira).
 
 ## What you need on the card
 
-`BADAPPLE.DAT` in the root of the CHGame's microSD card, and `BADAPPLE.CHG` in `GAMES\GAMES`, both from the
-[v0.5.1 release](https://github.com/jadflat/CHBadApple/releases/tag/v0.5.1). Two DATs are there:
+Supports CHGame Rev0 and Rev1/1.5 (CHGame 0.4.1). Rev1 is untested on real hardware. `BADAPPLE.chgame` is one file with a build for each board; `BADAPPLE-0.6.0-rev0.CHG` and `BADAPPLE-0.6.0-rev1.CHG` are the per-board files for the SD card.
+
+`BADAPPLE.DAT` in the root of the CHGame's microSD card, and the `.CHG` for your board in `GAMES\GAMES`, both from the
+[v0.6.0 release](https://github.com/jadflat/CHBadApple/releases/tag/v0.6.0). Two DATs are there:
 
 - `BADAPPLE.DAT` (40.4 MB): four greys, light ordered dither (header version 2). The one to use.
 - `BADAPPL1.DAT` (20.2 MB): black and white (version 1), half the size. Put it in the card's root too:

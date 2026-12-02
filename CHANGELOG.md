@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 (2026-12-02)
+
+- Supports CHGame Rev0 and Rev1/1.5 (CHGame 0.4.1). Rev1 is untested on real hardware.
+- `BADAPPLE.chgame` is one file with a build for each board; `BADAPPLE-0.6.0-rev0.CHG` and `-rev1.CHG` are the per-board files for the SD card. The DATs are unchanged.
+- Vendored CHGame updated to 0.4.1.
+
 ## 0.5.1 (2026-11-09)
 
 - The picker lists only the two videos that exist, `BADAPPLE.DAT` (four grey) and `BADAPPL1.DAT` (1-bit). The CHGame
